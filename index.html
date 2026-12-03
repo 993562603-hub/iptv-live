@@ -4,28 +4,29 @@
 <title>我的 IPTV 订阅</title>
 <style>
 body{margin:0;background:#f5f7fb;color:#1f2733;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:48px 20px}
-h1{font-size:28px;margin:0 0 8px}
-p{color:#6b7688;line-height:1.8}
-.box{background:#fff;border:1px solid #e4e9f0;border-radius:14px;padding:22px;margin:22px 0}
-code{display:block;background:#f0f4fa;border-radius:8px;padding:14px;font-size:13px;word-break:break-all;color:#2563eb}
-button{border:none;background:#2563eb;color:#fff;border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer;margin-top:14px}
+.wrap{max-width:760px;margin:0 auto;padding:44px 20px}
+h1{font-size:28px;margin:0 0 8px} p{color:#6b7688;line-height:1.8}
+.box{background:#fff;border:1px solid #e4e9f0;border-radius:14px;padding:20px;margin:18px 0}
+code{display:block;background:#f0f4fa;border-radius:8px;padding:12px;font-size:13px;word-break:break-all;color:#2563eb}
+button{border:none;background:#2563eb;color:#fff;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;margin-top:12px}
+.tag{display:inline-block;background:#eaf1ff;color:#2563eb;border-radius:6px;padding:3px 9px;font-size:12px;margin-bottom:10px}
 ul{line-height:2;color:#4b5566}
 </style></head><body><div class="wrap">
 <h1>我的 IPTV 订阅</h1>
-<p>这是属于你自己的订阅链接，243 个可播放频道，含大陆 / 华语 / 中国港澳台分组。</p>
-<div class="box">
-<strong>订阅地址（粘贴到播放器）</strong>
-<code id="u">https://993562603-hub.github.io/iptv-live/channels.m3u</code>
-<button onclick="navigator.clipboard.writeText(document.getElementById("u").textContent).then(()=>this.textContent="已复制")">复制地址</button>
+<p>属于你自己的订阅链接，打开即用。推荐第一条秒开版。</p>
+<div class="box"><span class="tag">推荐 · 秒开</span>
+<strong>秒开版（53 频道，实测响应 ≤1.5 秒）</strong>
+<code id="u1">https://993562603-hub.github.io/iptv-live/fast.m3u</code>
+<button onclick="navigator.clipboard.writeText(document.getElementById("u1").textContent).then(()=>this.textContent="已复制")">复制地址</button>
 </div>
 <div class="box">
-<strong>使用说明</strong>
-<ul>
-<li>TVBox / 酷9 / DIYP / IPTV：设置 → 播放列表 / 订阅地址 → 粘贴 → 刷新</li>
+<strong>完整版（243 频道）</strong>
+<code id="u2">https://993562603-hub.github.io/iptv-live/channels.m3u</code>
+<button onclick="navigator.clipboard.writeText(document.getElementById("u2").textContent).then(()=>this.textContent="已复制")">复制地址</button>
+</div>
+<div class="box"><strong>使用说明</strong>
+<ul><li>TVBox / 酷9 / DIYP / IPTV：设置 → 播放列表 / 订阅地址 → 粘贴 → 刷新</li>
 <li>VLC：媒体 → 打开网络流 → 粘贴 → 播放</li>
-<li>每 6 小时自动刷新上游，频道地址失效会自动替换</li>
-</ul>
-</div>
-<p>说明：原始来源 lin.305362.xyz/dmj5f4 当前已失效，所有频道指向同一个占位视频；本订阅使用经检测的可用源。</p>
+<li>秒开版按实测首字节响应筛选，剔除失效与超限频道</li></ul></div>
+<p>说明：原始来源 lin.305362.xyz/dmj5f4 已失效（全部指向同一占位视频）；本订阅使用经检测的可用源。</p>
 </div></body></html>
