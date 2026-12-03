@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Fetch and clean playlist
-        run: python update.py
+        run: python update.py || echo "上游对 GitHub 返回 403，保留现有 live.m3u，等待本地定时任务刷新"
       - name: Commit live.m3u
         run: |
           git config user.name "github-actions[bot]"
