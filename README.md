@@ -18,4 +18,4 @@ https://raw.githubusercontent.com/993562603-hub/iptv-live/main/live.m3u
 python update.py
 ```
 
-`.github/workflows/update.yml` 也会在每次推送和每 6 小时自动执行。
+`.github/workflows/update.yml` 每 6 小时自动执行，不会因文件更新产生循环触发。
