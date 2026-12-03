@@ -10,6 +10,12 @@ import urllib.request
 
 SOURCE_URL = "https://lin.305362.xyz/dmj5f4"
 OUTPUT = pathlib.Path(__file__).with_name("live.m3u")
+LITE_OUTPUT = pathlib.Path(__file__).with_name("lite.m3u")
+LITE_LIMIT = 500
+PRIORITY_GROUPS = (
+    "央卫综合", "央卫电视", "央卫代理", "地方台", "体育-今天", "体育频道",
+    "粤港澳台", "粤港特区", "少儿频道", "电影综艺", "咪咕直播", "4 K-频道", "其他频道",
+)
 NOTICE_KEYWORDS = ("QQ群", "无法播放", "更新12月", "更新1", "更新2")
 
 
@@ -77,12 +83,47 @@ def parse(text: str):
     return out, len(seen), counts
 
 
+def select_lite(lines, limit=LITE_LIMIT):
+    """Keep a small, high-value subset for players with a channel-count cap."""
+    pairs = []
+    for i in range(0, len(lines) - 1, 2):
+        info, url = lines[i], lines[i + 1]
+        if not info.startswith("#EXTINF") or url.startswith("#"):
+            continue
+        match = re.search(r'group-title="([^"]*)"', info)
+        pairs.append((match.group(1) if match else "其他", info, url))
+
+    picked = []
+    used = set()
+    for wanted in (None,) + PRIORITY_GROUPS:
+        for group, info, url in pairs:
+            if len(picked) >= limit:
+                break
+            if wanted is not None and group != wanted:
+                continue
+            key = (info, url)
+            if key in used:
+                continue
+            used.add(key)
+            picked.append((info, url))
+        if len(picked) >= limit:
+            break
+    return picked
+
+
 def main():
     lines, count, groups = parse(fetch())
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines.insert(1, "# 更新: %s | 频道: %d | 上游: %s" % (stamp, count, SOURCE_URL))
     OUTPUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-    print("live.m3u 已更新: %d 个频道, %d 个分组, %d bytes" % (count, len(groups), OUTPUT.stat().st_size))
+
+    lite = select_lite(lines[2:])
+    lite_lines = [lines[0], "# 精简版 | 更新: %s | 频道: %d" % (stamp, len(lite))]
+    for info, url in lite:
+        lite_lines.extend((info, url))
+    LITE_OUTPUT.write_text("\n".join(lite_lines) + "\n", encoding="utf-8", newline="\n")
+    print("live.m3u: %d 频道 / %d 分组 / %d bytes" % (count, len(groups), OUTPUT.stat().st_size))
+    print("lite.m3u: %d 频道 / %d bytes" % (len(lite), LITE_OUTPUT.stat().st_size))
 
 
 if __name__ == "__main__":

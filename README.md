@@ -10,6 +10,12 @@ https://raw.githubusercontent.com/993562603-hub/iptv-live/main/live.m3u
 
 把上面的 raw 链接直接粘贴到 TVBox / DIYP / VLC / 酷9 / TiviMate 等播放器中即可。
 
+如果播放器提示“数量超了”（频道数上限），改用 500 频道的精简版：
+
+```
+https://raw.githubusercontent.com/993562603-hub/iptv-live/main/lite.m3u
+```
+
 ## 手动更新
 
 在仓库 Actions 页面运行 `Update live.m3u` 工作流，或本地执行：
