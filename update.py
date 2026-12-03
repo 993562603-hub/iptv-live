@@ -9,27 +9,33 @@ import time
 import urllib.request
 
 SOURCE_URL = "https://lin.305362.xyz/dmj5f4"
+MIRROR_URL = "https://tv.305362.xyz/tv/live.php?token=Sximw1"
 OUTPUT = pathlib.Path(__file__).with_name("live.m3u")
 NOTICE_KEYWORDS = ("QQ群", "无法播放", "更新12月", "更新1", "更新2")
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+)
 
 
 def fetch() -> str:
     last = None
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(
-                SOURCE_URL,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (compatible; live-m3u-updater/1.0)",
-                    "Accept": "text/plain,*/*",
-                },
-            )
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                return resp.read().decode("utf-8", errors="replace")
-        except Exception as exc:  # retry transient network errors
-            last = exc
-            if attempt < 2:
-                time.sleep(5)
+    for url in (SOURCE_URL, MIRROR_URL):
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(
+                    url,
+                    headers={"User-Agent": UA, "Accept": "text/plain,*/*"},
+                )
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    text = resp.read().decode("utf-8", errors="replace")
+                if "#EXTM3U" in text[:200]:
+                    return text
+                raise RuntimeError("返回内容不是 M3U")
+            except Exception as exc:
+                last = exc
+                if attempt == 0:
+                    time.sleep(3)
     raise RuntimeError("无法获取上游订阅: %s" % last)
 
 
